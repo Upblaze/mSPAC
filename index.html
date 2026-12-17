@@ -26,6 +26,38 @@ details{border:1px solid #ddd;padding:10px;margin:10px 0}summary{cursor:pointer;
 nav button{font:inherit;padding:7px 12px;border:1px solid #bbb;background:white;cursor:pointer;border-radius:3px}nav button.selected{background:#e2e8ee;font-weight:bold;border-color:#52677a}
 #details img{max-height:520px;object-fit:contain} .caption{font-size:13px;color:#555}
 #rawData td,#inputData td,#resultData td{min-width:100px}#analysisData td,#equipmentData td{min-width:90px}#experienceData td{min-width:130px}#schemaData td{min-width:90px} .jump{margin-top:20px}#info p{margin:5px 0}
+
+/* Compact field record layout */
+main{max-width:1440px}
+header{padding-left:max(20px,calc((100% - 1408px)/2));padding-right:max(20px,calc((100% - 1408px)/2))}
+section,.panel{padding:16px}
+.record-split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.record-split>*{min-width:0}
+.record-split .figgrid{display:block}
+.record-split figure{margin:0;max-width:460px;width:100%;margin-left:auto}
+#photos img{max-height:340px;object-fit:contain}
+#arrayFigure img{max-height:330px;object-fit:contain}
+#details{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+#details figure{max-width:560px;width:100%;margin:0 auto}
+#details img{max-height:320px;object-fit:contain}
+.table{max-width:100%;overflow:auto}
+.table table{width:max-content;min-width:100%}
+.table th,.table td{padding:6px 8px;line-height:1.45;vertical-align:top}
+.table td{min-width:0!important;max-width:270px;overflow-wrap:normal;word-break:normal;white-space:normal}
+.table td.cell-short{white-space:nowrap;max-width:none}
+.table td.cell-wide{min-width:190px!important;max-width:270px;overflow-wrap:anywhere}
+.table td.cell-long{min-width:210px!important;max-width:300px;overflow-wrap:anywhere}
+.table td details.cell-expand{padding:0;border:0;margin:0;background:none}
+.table td details.cell-expand summary{font-weight:normal;color:#245b86;font-size:13px;cursor:pointer}
+.table td details.cell-expand .cell-full{max-height:200px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;padding:5px;border-top:1px solid #ddd}
+#info .info-list{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.4fr);margin:0;font-size:13px;line-height:1.45}
+.info-list dt,.info-list dd{margin:0;padding:6px 8px;border-bottom:1px solid #e5e5e5;overflow-wrap:anywhere}
+.info-list dt{font-weight:600;background:#fafafa}
+#equipmentSummary .table table{width:100%;min-width:0}
+#equipmentSummary .table td{font-size:12px}
+#equipmentSummary p{margin:4px 0;font-size:13px}
+@media(max-width:800px){.record-split{grid-template-columns:1fr}.record-split figure{margin:0 auto}.record-split .figgrid{margin-top:4px}}
+@media(max-width:640px){section,.panel{padding:12px}#details{grid-template-columns:1fr}#info .info-list{grid-template-columns:minmax(100px,.8fr) minmax(0,1.3fr)}}
 </style></head><body>
 <header><h1>mSPAC 실습자료 DB</h1><p>한양대학교 ERICA · 상시미동 기반 지반특성 분석</p></header>
 <main><div class="panel" style="padding:12px;margin:0 0 16px"><nav style="margin:0"><a id="sheetEdit" target="_blank" rel="noopener">실험자료 입력 및 수정 (Google Sheets)</a><button id="refreshSheet" type="button">자료 새로고침</button></nav><p id="sheetStatus" class="muted" role="status" style="margin:8px 0 0">기존 저장 자료 표시 중 · 온라인 자료 연결 확인 중</p></div><div class="hero">
@@ -34,8 +66,8 @@ nav button{font:inherit;padding:7px 12px;border:1px solid #bbb;background:white;
 </div>
 <section><h2>주요 분석 결과</h2><div id="metrics" class="cards"></div></section>
 <nav class="jump"><a href="#measure">측정정보</a><a href="#equipment">장비·배치정보</a><a href="#raw">원시자료</a><a href="#analysis">분석·결과정보</a><a href="#experience">실습 경험</a><a href="#schema">DB 스키마</a></nav>
-<section id="measure"><h2>1. 측정정보 및 현장 사진</h2><div id="info"></div><div class="figgrid" id="photos"></div></section>
-<section id="equipment"><h2>2. 장비·배치정보</h2><div id="equipmentData"></div><div id="arrayFigure" class="figgrid"></div><p class="muted">배치 방위각과 센서 자체 설치 방향은 다릅니다. 미확인 방향은 임의로 입력하지 않았습니다. 개별 장비 라벨은 확인이 필요합니다.</p></section>
+<section id="measure"><h2>1. 측정정보 및 현장 사진</h2><div class="record-split"><div id="info"></div><div class="figgrid" id="photos"></div></div></section>
+<section id="equipment"><h2>2. 장비·배치정보</h2><div class="record-split"><div id="equipmentSummary"></div><div id="arrayFigure" class="figgrid"></div></div><details><summary>전체 장비·배치정보 (상대좌표 및 상세 사양)</summary><div id="equipmentData"></div></details><p class="muted">배치 방위각과 센서 자체 설치 방향은 다릅니다. 미확인 방향은 임의로 입력하지 않았습니다. 개별 장비 라벨은 확인이 필요합니다.</p></section>
 <section id="raw"><h2>3. 원시자료</h2><p class="muted">파일명과 저장 위치는 원본 프로젝트 폴더 기준 상대경로입니다. 원시파일 자체는 이 공개 페이지에 포함하지 않습니다.</p><div id="rawData"></div></section>
 <section id="analysis"><h2>4. 분석·결과정보</h2><h3>분석 조건 및 시간 구간</h3><p class="muted">시간은 DB 기준이며, 역산처럼 별도 시간 구간이 없는 단계는 연결된 입력 분석을 참고하세요. 미등록 값은 미확인/해당 없음으로 표시합니다.</p><div id="analysisData"></div><details><summary>분석에 사용된 파일 및 선행 분석 연결</summary><div id="inputData"></div></details><h3>분석 그래프 및 BIDO 비교</h3><div id="details" class="figgrid"></div><details open><summary>분석 결과 파일 및 저장 위치</summary><p class="muted">저장 위치는 원본 프로젝트 기준 상대경로입니다. 공개된 그림은 열 수 있으며 나머지 파일은 목록만 제공합니다.</p><div id="resultData"></div></details><details><summary>분석 결과 수치 및 평가 지표</summary><div id="metricData"></div></details></section>
 <section id="experience"><h2>5. 실습 경험</h2><div id="experienceData"></div></section>
@@ -63,12 +95,32 @@ function tab(id, rows, cols){
   for(const r of rows){const tr=node('tr'); for(const [key,label] of cols){let td=node('td');
       if(key==='url'&&safeImage(r.url)){const a=node('a','그림 보기');a.href=safeImage(r.url);a.target='_blank';a.rel='noopener';td.append(a);}
       else if(key==='url'){td.textContent='목록만 제공';}
-      else {let val=r[key];td.textContent=val===null||val===undefined||val===''?'미확인 / 해당 없음':String(val);}
+      else {
+        let val=r[key], text=val===null||val===undefined||val===''?'미확인 / 해당 없음':String(val);
+        const longKey=['used_files','settings','notes','device_notes','learned','problem','response','next_warning','정의 및 입력 규칙'].includes(key);
+        if(text.length>110||text.includes('\n')){
+          td.className='cell-long';
+          const d=node('details',undefined,'cell-expand'), lines=text.split(/\r?\n/).filter(Boolean);
+          const preview=text.replace(/\s+/g,' ').slice(0,65);
+          d.append(node('summary',preview+(text.length>65?'…':'')+(lines.length>1?' ('+lines.length+'줄)':'')+' · 펼치기'),node('div',text,'cell-full'));td.append(d);
+        }else{
+          td.textContent=text;
+          if(longKey||['file_name','relative_path','raw_file_name','raw_path'].includes(key))td.className='cell-wide';
+          else if(text.length<=32)td.className='cell-short';
+        }
+      }
       tr.append(td);
     }body.append(tr);}
   t.append(body);wrap.append(t);host.replaceChildren(rows.length?wrap:node('p','등록된 자료 없음','muted'));
 }
 function renderTables(s){
+  const eq=$('equipmentSummary');eq.replaceChildren();
+  const unique=(key)=>[...new Set(s.equipment.map(r=>r[key]).filter(v=>v!==null&&v!==undefined&&v!==''))].join(' / ')||'미확인';
+  for(const [label,value] of [['센서 수',s.equipment.length+'개'],['장비명',unique('equipment_name')],['제조사·모델',unique('manufacturer')+' · '+unique('model')],['기록 성분',unique('components')],['기록 샘플링 (Hz)',unique('raw_sampling_hz')]]){
+    const p=node('p');p.append(node('strong',label+': '),document.createTextNode(value));eq.append(p);
+  }
+  const eqtable=node('div');eqtable.id='equipmentShortTable';eq.append(eqtable);
+  tab('equipmentShortTable',s.equipment,[['sensor_number','센서'],['serial_number','일련번호'],['array_role','설치 위치'],['radius_m','반지름 (m)'],['azimuth_deg','방위각 (°)']]);
   tab('equipmentData',s.equipment,[['sensor_number','센서 번호'],['serial_number','일련번호'],['equipment_name','장비명'],['manufacturer','제조사'],['model','모델'],['sensor_type','센서 유형'],['array_role','설치 위치'],['radius_m','반지름 (m)'],['azimuth_deg','배치 방위각 (°)'],['east_m','동쪽 상대좌표 (m)'],['north_m','북쪽 상대좌표 (m)'],['orientation_deg','설치 방향 (°)'],['raw_sampling_hz','기록 샘플링 (Hz)'],['components','성분'],['position_status','배치 상태'],['device_notes','장비 비고'],['notes','배치 비고']]);
   tab('rawData',s.raw,[['raw_id','원시자료 ID'],['sensor_number','센서 번호'],['component','성분'],['file_name','파일명'],['relative_path','저장 위치'],['start_time','측정 시작'],['end_time','측정 종료'],['time_zone','시간 기준'],['sampling_hz','샘플링 (Hz)'],['file_size_bytes','용량 (byte)']]);
   tab('analysisData',s.analyses,[['analysis_id','분석 ID'],['method','분석 방법'],['program','프로그램'],['version','버전'],['code_ref','코드 단계'],['start_time','분석 시작'],['end_time','분석 종료'],['time_zone','시간 기준'],['sampling_hz','샘플링 (Hz)'],['window_s','윈도우 (s)'],['overlap_pct','중첩 (%)'],['f_min_hz','최소 주파수 (Hz)'],['f_max_hz','최대 주파수 (Hz)'],['settings','분석 조건'],['used_files','사용 파일·선행 분석'],['status','상태'],['notes','비고']]);
@@ -84,8 +136,8 @@ function select(id){
   $('title').textContent=s.name+' · '+s.date;
   showProfile(s);
   $('metrics').replaceChildren(...s.metrics.map(m=>{const e=node('div',undefined,'stat');e.append(node('span',m.label),node('strong',m.value||'—'));return e;}));
-  const info=node('div');
-  [['측정 ID',s.id],['실험 장소',s.name],['측정일',s.date],['대표 위도 / 경도 (°)',s.lat.toFixed(6)+', '+s.lon.toFixed(6)],['좌표계 / 취득 방법',s.coordinate_method],['전체 측정 시작 (KST)',s.full_start],['전체 측정 종료 (KST)',s.full_end],['공통 측정 시작 (KST)',s.start],['공통 측정 종료 (KST)',s.end],['DB 저장 시간 기준',s.time_zone],['DB 전체 측정 시작',s.recorded_start],['DB 전체 측정 종료',s.recorded_end],['DB 공통 측정 시작',s.recorded_common_start],['DB 공통 측정 종료',s.recorded_common_end],['공통 측정 시간 (s)',s.duration],['현장 환경',s.environment],['등록 상태',s.measurement_status],['비고',s.notes]].forEach(([k,v])=>{const p=node('p');p.append(node('strong',k+': '),document.createTextNode(v??'미확인 / 해당 없음'));info.append(p);});
+  const info=node('dl',undefined,'info-list');
+  [['측정 ID',s.id],['실험 장소',s.name],['측정일',s.date],['대표 위도 / 경도 (°)',s.lat.toFixed(6)+', '+s.lon.toFixed(6)],['좌표계 / 취득 방법',s.coordinate_method],['전체 측정 시작 (KST)',s.full_start],['전체 측정 종료 (KST)',s.full_end],['공통 측정 시작 (KST)',s.start],['공통 측정 종료 (KST)',s.end],['DB 저장 시간 기준',s.time_zone],['DB 전체 측정 시작',s.recorded_start],['DB 전체 측정 종료',s.recorded_end],['DB 공통 측정 시작',s.recorded_common_start],['DB 공통 측정 종료',s.recorded_common_end],['공통 측정 시간 (s)',s.duration],['현장 환경',s.environment],['등록 상태',s.measurement_status],['비고',s.notes]].forEach(([k,v])=>{info.append(node('dt',k),node('dd',String(v??'미확인 / 해당 없음')));});
   $('info').replaceChildren(info);$('photos').replaceChildren(fig('현장 원본 사진',s.photo));
   $('arrayFigure').replaceChildren(fig('센서 상대 배치도 · 코드 설정 기준',s.array));
   renderTables(s);
